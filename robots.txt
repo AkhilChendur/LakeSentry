@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /lab-3d.html
+
+Sitemap: https://lakesentry.in/sitemap.xml

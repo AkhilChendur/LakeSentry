@@ -1,5 +1,7 @@
 # Lake Sentry website
 
+**Live site:** https://lakesentry.in (hosted on Vercel, updates automatically when you push to `main`).
+
 A four-page website for **Lake Sentry**, a Hyderabad project that removes and prevents floating trash in urban lakes.
 
 There's nothing to install. Double-click `index.html` to open it in a browser. You need an internet connection, because Tailwind CSS and the Google Fonts load from their CDNs.
@@ -147,3 +149,7 @@ The Lake Explorer → Lake map tab draws every water body from the Hyderabad wat
 ## Lake stories and initiatives layout
 
 The feed is the main column; the "Share a lake story" / "Submit an initiative" form is a side panel on big screens and a fold-out at the top on phones (`app-page.js`).
+
+## Logo files
+
+The site uses `logo-blue.png` (light mode) and `logo-light.png` (dark mode). Colours: logo blue `#00279C`, light blue `#B5C7FF`, site background `#040713`.
