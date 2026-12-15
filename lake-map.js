@@ -502,6 +502,9 @@
     if (window.LakeSentryTabs) window.LakeSentryTabs.show(panelId);
     if (eventName) document.dispatchEvent(new CustomEvent(eventName, { detail: { lake: lake.id } }));
     const target = document.getElementById(focusId);
+    // Fields of the pop-up forms: open the form instead of scrolling.
+    const dlg = target.closest('dialog');
+    if (dlg && window.LakeSentryWizard) { window.LakeSentryWizard.open(dlg); return; }
     target.scrollIntoView({ behavior: 'smooth', block: 'center' });
     target.focus({ preventScroll: true });
   }
@@ -703,11 +706,9 @@
     });
     const irow = el2('div', 'mt-5');
     irow.appendChild(actionButton('Submit an initiative for ' + lake.name, function () {
-      if (window.LakeSentryTabs) window.LakeSentryTabs.show('init-lake');
       const sel = document.getElementById('init-lake');
       sel.value = lake.id;
-      sel.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      sel.focus({ preventScroll: true });
+      if (window.LakeSentryTabs) window.LakeSentryTabs.show('init-lake'); // opens the form
     }, true));
     isec.appendChild(irow);
     art.appendChild(isec);
@@ -751,7 +752,7 @@
     }
     const srow = el2('div', 'mt-5 flex flex-wrap gap-3');
     if (posts.length) srow.appendChild(actionButton('Read all stories about ' + lake.name, function () { goToTab('stories', 'post-feed-title', lake, 'lakesentry:show-posts'); }));
-    srow.appendChild(actionButton('Share a story about ' + lake.name, function () { goToTab('stories', 'post-title', lake, 'lakesentry:show-posts'); }, true));
+    srow.appendChild(actionButton('Share a story about ' + lake.name, function () { goToTab('stories', 'post-lake', lake, 'lakesentry:show-posts'); }, true));
     ssec.appendChild(srow);
     art.appendChild(ssec);
 

@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="site.css" />
   <script src="features.js"></script>
 </head>
-<body class="bg-ink font-sans text-[1.0625rem] leading-relaxed text-txt-2">
+<body class="has-ex-bar bg-ink font-sans text-[1.0625rem] leading-relaxed text-txt-2">
 
   <!-- Keyboard users can jump straight past the navigation -->
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -80,265 +80,109 @@
 
   <main id="main">
 
-    <!-- ============================ PAGE INTRO ============================ -->
-    <section class="relative overflow-hidden bg-deep2 pb-5 pt-6 sm:pb-8 sm:pt-12" aria-labelledby="page-title">
+    <!-- ============================ PAGE INTRO (slim) ============================ -->
+    <section class="relative overflow-hidden bg-deep2 py-5 sm:py-7" aria-labelledby="page-title">
       <div class="caustics" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute inset-0" data-bubbles="8" aria-hidden="true"></div>
       <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <p class="eyebrow hidden sm:flex">Interactive demo</p>
-        <h1 id="page-title" class="font-display text-3xl font-bold text-txt-1 sm:mt-3 sm:text-6xl"><span class="gradient-text">Lake Explorer</span></h1>
-        <p class="mt-2 max-w-2xl text-sm sm:mt-3 sm:text-lg">Share lake photos and stories, submit a clean-up initiative, explore the lake map, or drive a simulated Lake Sentry V1.</p>
-        <dl class="mt-7 hidden max-w-3xl grid-cols-4 gap-3 sm:grid">
-          <div class="flex flex-col rounded-xl border border-line bg-ink/50 px-4 py-3"><dt class="text-xs text-txt-3">water bodies mapped</dt><dd class="order-first font-mono text-2xl font-semibold text-aqua" data-stat="water">849</dd></div>
-          <div class="flex flex-col rounded-xl border border-line bg-ink/50 px-4 py-3"><dt class="text-xs text-txt-3">lake reports</dt><dd class="order-first font-mono text-2xl font-semibold text-mint" data-stat="lakes">0</dd></div>
-          <div class="flex flex-col rounded-xl border border-line bg-ink/50 px-4 py-3"><dt class="text-xs text-txt-3">published stories</dt><dd class="order-first font-mono text-2xl font-semibold text-sun" data-stat="stories">0</dd></div>
-          <div class="flex flex-col rounded-xl border border-line bg-ink/50 px-4 py-3"><dt class="text-xs text-txt-3">published initiatives</dt><dd class="order-first font-mono text-2xl font-semibold text-coral" data-stat="initiatives">0</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- ============================ TOOL TABS ============================
-         Each tool opens right here, so nothing is far down the page.
-         Tab logic: tabs.js. The bar sticks under the header while scrolling. -->
-    <div class="sticky top-[var(--header-h,64px)] z-40 border-b border-line bg-ink/90 backdrop-blur-lg">
-      <div role="tablist" data-tabs aria-label="Lake Explorer tools" class="mx-auto grid max-w-6xl grid-cols-4 gap-1.5 px-3 py-2.5 sm:flex sm:gap-2 sm:overflow-x-auto sm:px-6 sm:py-3 [scrollbar-width:none]">
-        <button type="button" role="tab" id="tab-stories" aria-controls="stories" aria-selected="true" class="relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border border-line px-1 py-2 text-xs font-semibold text-txt-2 transition hover:border-aqua hover:text-txt-1 aria-selected:border-aqua aria-selected:bg-aqua aria-selected:text-onaccent sm:shrink-0 sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:py-2.5 sm:text-base"><span aria-hidden="true">📸</span><span class="sm:hidden">Stories</span><span class="hidden sm:inline">Lake stories</span></button>
-        <button type="button" role="tab" id="tab-initiatives" aria-controls="initiatives" aria-selected="false" class="relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border border-line px-1 py-2 text-xs font-semibold text-txt-2 transition hover:border-aqua hover:text-txt-1 aria-selected:border-aqua aria-selected:bg-aqua aria-selected:text-onaccent sm:shrink-0 sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:py-2.5 sm:text-base"><span aria-hidden="true">🤝</span>Initiatives</button>
-        <button type="button" role="tab" id="tab-map" aria-controls="map" aria-selected="false" class="relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border border-line px-1 py-2 text-xs font-semibold text-txt-2 transition hover:border-aqua hover:text-txt-1 aria-selected:border-aqua aria-selected:bg-aqua aria-selected:text-onaccent sm:shrink-0 sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:py-2.5 sm:text-base"><span aria-hidden="true">🗺️</span><span class="sm:hidden">Map</span><span class="hidden sm:inline">Lake map</span></button>
-        <button type="button" role="tab" id="tab-simulator" aria-controls="simulator" aria-selected="false" class="relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border border-line px-1 py-2 text-xs font-semibold text-txt-2 transition hover:border-aqua hover:text-txt-1 aria-selected:border-aqua aria-selected:bg-aqua aria-selected:text-onaccent sm:shrink-0 sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:py-2.5 sm:text-base"><span aria-hidden="true">🤖</span><span class="sm:hidden">Simulator</span><span class="hidden sm:inline">V1 simulator</span></button>
-      </div>
-    </div>
-
-    <!-- =====================================================================
-         TAB 1 — LAKE STORIES: community photos & posts   (logic: posts.js)
-         ===================================================================== -->
-    <section id="stories" role="tabpanel" aria-labelledby="tab-stories" class="relative bg-ink pb-24 pt-6 sm:pt-10">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 class="font-display text-2xl font-bold text-txt-1 sm:text-4xl">Lake stories</h2>
-            <p class="mt-2 max-w-prose text-sm sm:text-base">Photos and notes from people who visit Hyderabad's lakes: floating waste, wildlife, clean-ups. Every post is reviewed before it's published.</p>
-          </div>
-          <button type="button" data-open-composer="post-composer" class="max-lg:hidden inline-flex items-center gap-2 rounded-md bg-aqua px-5 py-3 font-semibold text-onaccent transition hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(56,228,240,.35)]"><span aria-hidden="true">✍️</span> Share a story</button>
-        </div>
-
-        <div class="mt-6 grid items-start gap-6 sm:mt-8 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-8">
-          <!-- ---------- Post form (folds out on phones; a side panel on big screens) ---------- -->
-          <details id="post-composer" class="composer rounded-3xl border border-linehi bg-panel lg:col-start-2 lg:row-start-1">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-5 py-4 font-display text-lg font-bold text-txt-1 [&::-webkit-details-marker]:hidden"><span>✍️ Share a lake story</span><span class="composer-chev" aria-hidden="true">▾</span></summary>
-            <div class="px-5 pb-6 sm:px-6">
-            <p class="text-sm text-txt-3">Add up to 3 photos. Fields marked “required” must be filled in.</p>
-            <div id="post-errors" hidden tabindex="-1" aria-labelledby="post-errors-title" class="mt-5 rounded-xl border-2 border-coral bg-coral/10 p-4 text-txt-1">
-              <h4 id="post-errors-title" class="font-semibold text-coral">Please fix the following:</h4>
-              <ul class="mt-2 list-disc space-y-1 pl-5 text-sm"></ul>
-            </div>
-            <div id="post-success" hidden tabindex="-1" role="status" class="mt-5 rounded-xl border-2 border-mint bg-mint/10 p-4 text-txt-1">
-              <p class="font-semibold text-mint">Thanks for sharing! Your post was sent to the Lake Sentry team.</p>
-              <p class="text-sm">It will appear in the stories once it has been reviewed and approved.</p>
-            </div>
-
-            <form id="post-form" class="mt-5 space-y-5" novalidate>
-              <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
-                <div>
-                  <label for="post-author" class="block font-semibold text-txt-1">Your first name or nickname</label>
-                  <p id="post-author-hint" class="text-sm text-txt-3">Optional. Please don't use your full name.</p>
-                  <input id="post-author" type="text" autocomplete="nickname" maxlength="40" aria-describedby="post-author-hint"
-                         class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1" />
-                </div>
-                <div>
-                  <label for="post-lake" class="block font-semibold text-txt-1">Lake <span class="font-normal text-txt-3">(required)</span></label>
-                  <select id="post-lake" required aria-describedby="post-lake-error"
-                          class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral"></select>
-                  <p id="post-lake-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
-                </div>
-              </div>
-
-              <div>
-                <label for="post-title" class="block font-semibold text-txt-1">Title <span class="font-normal text-txt-3">(required)</span></label>
-                <input id="post-title" type="text" maxlength="90" required aria-describedby="post-title-error"
-                       class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral" />
-                <p id="post-title-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
-              </div>
-
-              <div>
-                <label for="post-text" class="block font-semibold text-txt-1">Your post <span class="font-normal text-txt-3">(required)</span></label>
-                <textarea id="post-text" rows="5" maxlength="2000" required aria-describedby="post-text-error"
-                          class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral"></textarea>
-                <p id="post-text-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
-              </div>
-
-              <!-- Photo upload -->
-              <div>
-                <label for="post-photos" class="block font-semibold text-txt-1">Photos <span class="font-normal text-txt-3">(optional, up to 3)</span></label>
-                <p id="post-photos-hint" class="text-sm text-txt-3">JPG or PNG. Large photos are shrunk automatically.</p>
-                <input id="post-photos" type="file" accept="image/*" multiple aria-describedby="post-photos-hint post-photo-count"
-                       class="mt-2 block w-full text-sm text-txt-2 file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-aqua file:px-4 file:py-2.5 file:font-semibold file:text-onaccent hover:file:-translate-y-0.5" />
-                <p id="post-photo-count" class="mt-2 font-mono text-xs text-txt-3" aria-live="polite">0 of 3 photos added</p>
-                <ul id="post-previews" class="mt-3 space-y-3" aria-label="Photos you've added"></ul>
-              </div>
-
-              <!-- Safety guidelines -->
-              <div class="rounded-lg border border-sun/40 bg-sun/[.06] p-4 text-sm">
-                <p class="font-semibold text-sun">Posting guidelines</p>
-                <ul class="mt-2 space-y-1">
-                  <li>· Only share photos you took yourself, or have permission to share.</li>
-                  <li>· Avoid photos where people's faces can be clearly recognised.</li>
-                  <li>· Stay on topic and be respectful. Posts that break these rules won't be approved.</li>
-                </ul>
-                <label class="mt-3 flex cursor-pointer items-start gap-3">
-                  <input id="post-consent" type="checkbox" aria-describedby="post-consent-error" class="mt-1 h-4 w-4 accent-aqua" />
-                  <span class="text-txt-1">I've read the guidelines and I have the right to share these photos. <span class="text-txt-3">(required)</span></span>
-                </label>
-                <p id="post-consent-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
-              </div>
-
-              <button type="submit" class="w-full rounded-md bg-aqua px-6 py-3 font-semibold text-onaccent transition hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(56,228,240,.35)]">Submit post for review</button>
-            </form>
-            </div>
-          </details>
-
-          <!-- ---------- Published posts ---------- -->
-          <div class="min-w-0 lg:col-start-1 lg:row-start-1">
-            <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-panel/60 px-4 py-3">
-              <h3 id="post-feed-title" tabindex="-1" class="font-display text-lg font-bold text-txt-1">Published stories <span class="ml-1 rounded-full border border-line px-2 py-0.5 font-mono text-sm font-normal text-txt-3" data-count-of="post-feed">0</span></h3>
-              <div class="flex items-center gap-2">
-                <label for="post-filter" class="text-sm font-semibold text-txt-2">Lake</label>
-                <select id="post-filter" class="rounded-md border border-txt-3/80 bg-deep px-3 py-2 text-sm text-txt-1"></select>
-              </div>
-            </div>
-            <ul id="post-feed" class="mt-5 grid gap-5 sm:grid-cols-2" aria-label="Published lake stories"></ul>
-            <p id="post-feed-empty" hidden class="mt-5 rounded-xl border border-line bg-panel px-4 py-3">No published stories for this lake yet. Be the first to share one!</p>
-          </div>
-        </div>
-        <p id="post-status" class="sr-only" role="status" aria-live="polite"></p>
+        <h1 id="page-title" class="font-display text-3xl font-bold text-txt-1 sm:text-5xl"><span class="gradient-text">Lake Explorer</span></h1>
+        <p class="mt-1 max-w-2xl text-sm sm:text-base">Stories, clean-up initiatives and a map of every lake in Hyderabad, in one place.</p>
       </div>
     </section>
 
     <!-- =====================================================================
-         TAB 2 — LAKE INITIATIVE NETWORK   (logic: initiatives.js)
+         SECTIONS: a side menu on big screens, a bar at the bottom on phones.
+         The menu is a tab list (tabs.js); each section is a tab panel.
          ===================================================================== -->
-    <section id="initiatives" role="tabpanel" aria-labelledby="tab-initiatives" hidden class="relative bg-ink pb-24 pt-6 sm:pt-10">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="init-heading" class="font-display text-2xl font-bold text-txt-1 sm:text-4xl">Lake Initiative Network</h2>
-            <p class="mt-2 max-w-prose text-sm sm:text-base">Clean-ups and conservation efforts at Hyderabad's lakes. Know about one? Submit it: the Lake Sentry team reviews every submission before it's published.</p>
-          </div>
-          <button type="button" data-open-composer="init-composer" class="max-lg:hidden inline-flex items-center gap-2 rounded-md bg-aqua px-5 py-3 font-semibold text-onaccent transition hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(56,228,240,.35)]"><span aria-hidden="true">🤝</span> Submit an initiative</button>
+    <div class="ex-layout mx-auto max-w-6xl px-4 pb-28 pt-6 sm:px-6 lg:pb-16">
+      <aside class="ex-aside">
+        <p class="ex-aside-title" aria-hidden="true">Lake Explorer</p>
+        <div role="tablist" data-tabs aria-label="Lake Explorer sections" aria-orientation="vertical" class="ex-nav">
+          <button type="button" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true" class="ex-tab"><span aria-hidden="true" class="ex-ico">🏠</span><span class="ex-lbl">Overview</span></button>
+          <button type="button" role="tab" id="tab-stories" aria-controls="stories" aria-selected="false" class="ex-tab"><span aria-hidden="true" class="ex-ico">📸</span><span class="ex-lbl">Stories</span></button>
+          <button type="button" role="tab" id="tab-initiatives" aria-controls="initiatives" aria-selected="false" class="ex-tab"><span aria-hidden="true" class="ex-ico">🤝</span><span class="ex-lbl">Initiatives</span></button>
+          <button type="button" role="tab" id="tab-map" aria-controls="map" aria-selected="false" class="ex-tab"><span aria-hidden="true" class="ex-ico">🗺️</span><span class="ex-lbl">Lake map</span></button>
+          <button type="button" role="tab" id="tab-simulator" aria-controls="simulator" aria-selected="false" class="ex-tab"><span aria-hidden="true" class="ex-ico">🤖</span><span class="ex-lbl">Simulator</span></button>
         </div>
-        <ol class="mt-5 flex flex-wrap items-center gap-2 font-mono text-xs sm:text-sm" aria-label="Review workflow">
-          <li class="rounded-full border border-aqua/50 bg-aqua/10 px-3 py-1.5 text-aqua">01 · Submit</li>
-          <li aria-hidden="true" class="text-txt-3">→</li>
-          <li class="rounded-full border border-sun/50 bg-sun/10 px-3 py-1.5 text-sun">02 · Review</li>
-          <li aria-hidden="true" class="text-txt-3">→</li>
-          <li class="rounded-full border border-sun/50 bg-sun/10 px-3 py-1.5 text-sun">03 · Approve / reject</li>
-          <li aria-hidden="true" class="text-txt-3">→</li>
-          <li class="rounded-full border border-mint/50 bg-mint/10 px-3 py-1.5 text-mint">04 · Publish</li>
-        </ol>
+      </aside>
 
-        <div class="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-8">
-          <!-- ---------- Submission form ---------- -->
-          <details id="init-composer" class="composer rounded-3xl border border-linehi bg-panel lg:col-start-2 lg:row-start-1">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-5 py-4 font-display text-lg font-bold text-txt-1 [&::-webkit-details-marker]:hidden"><span>🤝 Submit an initiative</span><span class="composer-chev" aria-hidden="true">▾</span></summary>
-            <div class="px-5 pb-6 sm:px-6">
-            <p class="text-sm text-txt-3">Fields marked “required” must be filled in.</p>
-            <div id="init-errors" hidden tabindex="-1" aria-labelledby="init-errors-title" class="mt-5 rounded-xl border-2 border-coral bg-coral/10 p-4 text-txt-1">
-              <h4 id="init-errors-title" class="font-semibold text-coral">Please fix the following:</h4>
-              <ul class="mt-2 list-disc space-y-1 pl-5 text-sm"></ul>
-            </div>
-            <!-- Success message -->
-            <div id="init-success" hidden tabindex="-1" role="status" class="mt-5 rounded-xl border-2 border-mint bg-mint/10 p-4 text-txt-1">
-              <p class="font-semibold text-mint">Thank you! Your initiative was sent to the Lake Sentry team.</p>
-              <p class="text-sm">It will appear in the list once it has been reviewed and approved.</p>
-            </div>
-
-            <form id="initiative-form" class="mt-5 space-y-5" novalidate>
-              <div>
-                <label for="init-name" class="block font-semibold text-txt-1">Name of the initiative <span class="font-normal text-txt-3">(required)</span></label>
-                <input id="init-name" name="name" type="text" autocomplete="off" required aria-describedby="init-name-error"
-                       class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral" />
-                <p id="init-name-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
-              </div>
-
-              <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
-                <div>
-                  <label for="init-lake" class="block font-semibold text-txt-1">Lake <span class="font-normal text-txt-3">(required)</span></label>
-                  <select id="init-lake" name="lake" required aria-describedby="init-lake-error"
-                          class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral"></select>
-                  <p id="init-lake-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
-                </div>
-                <div>
-                  <label for="init-type" class="block font-semibold text-txt-1">Activity type <span class="font-normal text-txt-3">(required)</span></label>
-                  <select id="init-type" name="type" required aria-describedby="init-type-error"
-                          class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral">
-                    <option value="">Choose a type…</option>
-                  </select>
-                  <p id="init-type-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
-                </div>
-              </div>
-
-              <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
-                <div>
-                  <label for="init-org" class="block font-semibold text-txt-1">Organisation or group</label>
-                  <input id="init-org" name="organization" type="text" autocomplete="organization" class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1" />
-                </div>
-                <div>
-                  <label for="init-date" class="block font-semibold text-txt-1">Date</label>
-                  <p id="init-date-hint" class="text-sm text-txt-3">Leave blank if it's ongoing.</p>
-                  <input id="init-date" name="date" type="date" aria-describedby="init-date-hint" class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1" />
-                </div>
-              </div>
-
-              <div>
-                <label for="init-description" class="block font-semibold text-txt-1">What does the initiative do? <span class="font-normal text-txt-3">(required)</span></label>
-                <p id="init-description-hint" class="text-sm text-txt-3">At least 20 characters.</p>
-                <textarea id="init-description" name="description" rows="4" required aria-describedby="init-description-hint init-description-error"
-                          class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral"></textarea>
-                <p id="init-description-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
-              </div>
-
-              <div>
-                <label for="init-participate" class="block font-semibold text-txt-1">How can people take part?</label>
-                <input id="init-participate" name="participate" type="text" class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1" />
-              </div>
-
-              <div>
-                <label for="init-link" class="block font-semibold text-txt-1">Website or social media link</label>
-                <p id="init-link-hint" class="text-sm text-txt-3">For example: https://instagram.com/yourgroup</p>
-                <input id="init-link" name="link" type="url" inputmode="url" aria-describedby="init-link-hint init-link-error"
-                       class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral" />
-                <p id="init-link-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
-              </div>
-
-              <!-- PHOTO UPLOAD PLACEHOLDER: needs the online database (see README) -->
-              <p class="rounded-lg border border-sun/40 bg-sun/10 px-4 py-3 text-sm">📷 Photo uploads for initiatives are coming soon. For now, share photos as a lake story.</p>
-
-              <button type="submit" class="w-full rounded-md bg-aqua px-6 py-3 font-semibold text-onaccent transition hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(56,228,240,.35)]">Submit for review</button>
-            </form>
-            </div>
-          </details>
-
-          <!-- ---------- Published initiatives ---------- -->
-          <div class="min-w-0 lg:col-start-1 lg:row-start-1">
-            <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-panel/60 px-4 py-3">
-              <h3 class="font-display text-lg font-bold text-txt-1">Published initiatives <span class="ml-1 rounded-full border border-line px-2 py-0.5 font-mono text-sm font-normal text-txt-3" data-count-of="published-list">0</span></h3>
-              <div class="flex items-center gap-2">
-                <label for="published-filter" class="text-sm font-semibold text-txt-2">Lake</label>
-                <select id="published-filter" class="rounded-md border border-txt-3/80 bg-deep px-3 py-2 text-sm text-txt-1"></select>
-              </div>
-            </div>
-            <ul id="published-list" class="mt-5 grid gap-5 sm:grid-cols-2" aria-label="Published initiatives"></ul>
-            <p id="published-empty" hidden class="mt-5 rounded-xl border border-line bg-panel px-4 py-3">No published initiatives for this selection yet.</p>
-          </div>
-        </div>
+      <div class="min-w-0">
+    <!-- ---------------- OVERVIEW ---------------- -->
+    <section id="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <h2 class="sr-only">Overview</h2>
+      <div class="grid gap-3 sm:grid-cols-3">
+        <button type="button" data-open-wizard="story-dialog" class="ov-action border-aqua/60 bg-aqua/10"><span aria-hidden="true" class="text-2xl">📸</span><span class="mt-2 block font-display text-lg font-bold text-txt-1">Share a lake story</span><span class="block text-sm">A photo and a few lines about what you saw. Reviewed before it goes live.</span></button>
+        <button type="button" data-open-wizard="init-dialog" class="ov-action border-mint/60 bg-mint/10"><span aria-hidden="true" class="text-2xl">🤝</span><span class="mt-2 block font-display text-lg font-bold text-txt-1">Submit an initiative</span><span class="block text-sm">Tell people about a clean-up or an awareness event.</span></button>
+        <a href="#map" class="ov-action border-sun/60 bg-sun/10"><span aria-hidden="true" class="text-2xl">🗺️</span><span class="mt-2 block font-display text-lg font-bold text-txt-1">Find a lake</span><span class="block text-sm"><span data-stat="water">849</span> water bodies on the map, <span data-stat="lakes">10</span> lake reports.</span></a>
       </div>
+      <div class="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-2">
+        <section aria-labelledby="ov-stories-title" class="min-w-0 rounded-2xl border border-line bg-panel p-5">
+          <div class="flex items-center justify-between gap-3"><h3 id="ov-stories-title" class="font-display text-lg font-bold text-txt-1">Latest stories</h3><a href="#stories" class="text-sm font-semibold text-aqua hover:underline">See all <span aria-hidden="true">→</span></a></div>
+          <ul id="ov-stories" class="mt-3 space-y-3"></ul>
+        </section>
+        <section aria-labelledby="ov-inits-title" class="min-w-0 rounded-2xl border border-line bg-panel p-5">
+          <div class="flex items-center justify-between gap-3"><h3 id="ov-inits-title" class="font-display text-lg font-bold text-txt-1">Next initiatives</h3><a href="#initiatives" class="text-sm font-semibold text-aqua hover:underline">See all <span aria-hidden="true">→</span></a></div>
+          <ul id="ov-inits" class="mt-3 space-y-3"></ul>
+        </section>
+      </div>
+      <a href="#map" class="group mt-5 grid overflow-hidden rounded-2xl border border-line bg-panel transition hover:border-aqua sm:grid-cols-[16rem_1fr]">
+        <canvas id="ov-map" width="512" height="300" aria-hidden="true" class="h-40 w-full bg-deep2 sm:h-full"></canvas>
+        <span class="block p-5"><span class="block font-display text-xl font-bold text-txt-1"><span data-stat="water">849</span> water bodies, <span data-stat="area">55.7</span> km² of standing water</span><span class="mt-1 block">Every tank, lake and stream on Hyderabad's water-body map. Tap one to see its size, or open a lake report.</span><span class="mt-3 inline-block font-semibold text-aqua group-hover:underline">Open the map →</span></span>
+      </a>
     </section>
 
-    <section id="map" role="tabpanel" aria-labelledby="tab-map" hidden class="relative bg-ink pb-24 pt-6 sm:pt-10">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <!-- ---------------- STORIES (logic: posts.js) ---------------- -->
+    <section id="stories" role="tabpanel" aria-labelledby="tab-stories" hidden>
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id="post-feed-title" tabindex="-1" class="font-display text-2xl font-bold text-txt-1 sm:text-3xl">Lake stories</h2>
+          <p class="text-sm text-txt-3"><span id="post-count">0</span> published · every story is reviewed by the Lake Sentry team</p>
+        </div>
+        <button type="button" data-open-wizard="story-dialog" class="inline-flex items-center gap-2 rounded-md px-4 py-2.5 font-semibold transition hover:-translate-y-0.5 bg-aqua text-onaccent"><span aria-hidden="true">＋</span> Share a story</button>
+      </div>
+      <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-y border-line py-3 text-sm">
+        <label for="post-filter" class="text-txt-3">Lake</label><select id="post-filter" class="rounded-md border border-txt-3/80 bg-deep px-3 py-1.5 text-sm text-txt-1"></select>
+        <label for="post-sort" class="ml-2 text-txt-3">Sort</label><select id="post-sort" class="rounded-md border border-txt-3/80 bg-deep px-3 py-1.5 text-sm text-txt-1"><option value="new">Newest</option><option value="helpful">Most helpful</option></select>
+      </div>
+      <div id="post-featured"></div>
+      <ul id="post-feed" class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="Published lake stories"></ul>
+      <div id="post-feed-empty" hidden class="mt-5 rounded-2xl border border-dashed border-line p-6 text-center">
+        <p class="text-txt-1">No published stories for this lake yet.</p>
+        <button type="button" data-open-wizard="story-dialog" class="mt-3 rounded-md bg-aqua px-4 py-2 font-semibold text-onaccent">Be the first to share one</button>
+      </div>
+      <p id="post-status" class="sr-only" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- ---------------- INITIATIVES (logic: initiatives.js) ---------------- -->
+    <section id="initiatives" role="tabpanel" aria-labelledby="tab-initiatives" hidden>
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id="init-heading" tabindex="-1" class="font-display text-2xl font-bold text-txt-1 sm:text-3xl">Initiatives</h2>
+          <p class="text-sm text-txt-3">Clean-ups and awareness events at Hyderabad's lakes</p>
+        </div>
+        <button type="button" data-open-wizard="init-dialog" class="inline-flex items-center gap-2 rounded-md px-4 py-2.5 font-semibold transition hover:-translate-y-0.5 bg-mint text-onaccent"><span aria-hidden="true">＋</span> Submit an initiative</button>
+      </div>
+      <div id="init-next"></div>
+      <div class="mt-6 flex flex-wrap items-end gap-x-5 gap-y-2 border-b border-line text-sm">
+        <div role="group" aria-label="Show initiatives" class="flex gap-5">
+          <button type="button" data-when="upcoming" aria-pressed="true" class="init-when">Upcoming <span data-when-count="upcoming">0</span></button>
+          <button type="button" data-when="ongoing" aria-pressed="false" class="init-when">Ongoing <span data-when-count="ongoing">0</span></button>
+          <button type="button" data-when="past" aria-pressed="false" class="init-when">Past <span data-when-count="past">0</span></button>
+        </div>
+        <span class="ml-auto flex items-center gap-2 pb-2"><label for="published-filter" class="text-txt-3">Lake</label><select id="published-filter" class="rounded-md border border-txt-3/80 bg-deep px-3 py-1.5 text-sm text-txt-1"></select></span>
+      </div>
+      <div id="published-list" class="mt-5"></div>
+      <div id="published-empty" hidden class="mt-5 rounded-2xl border border-dashed border-line p-6 text-center">
+        <p class="text-txt-1">Nothing here for this selection yet.</p>
+        <button type="button" data-open-wizard="init-dialog" class="mt-3 rounded-md bg-mint px-4 py-2 font-semibold text-onaccent">Submit an initiative</button>
+      </div>
+      <p class="mt-6 rounded-2xl border border-dashed border-line p-4 text-sm text-txt-3">How it works: <strong class="text-txt-2">You submit</strong> → <strong class="text-txt-2">the Lake Sentry team reviews it</strong> → <strong class="text-txt-2">it's published here</strong>.</p>
+    </section>
+
+    <section id="map" role="tabpanel" aria-labelledby="tab-map" hidden class="relative">
+      <div>
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="map-heading" class="font-display text-2xl font-bold text-txt-1 sm:text-4xl">Explore Hyderabad's lakes</h2>
+            <h2 id="map-heading" class="font-display text-2xl font-bold text-txt-1 sm:text-3xl">Explore Hyderabad's lakes</h2>
             <p class="mt-2 max-w-prose text-sm sm:text-base">Every tank, lake, stream and canal on the city's water-body map. Drag and zoom to explore, tap any water body for its size, and open a pin for Lake Sentry's full lake report.</p>
           </div>
         </div>
@@ -392,9 +236,10 @@
       </div>
     </section>
 
-    <section id="simulator" role="tabpanel" aria-labelledby="tab-simulator" hidden class="relative bg-ink pb-24 pt-12">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-                <h2 id="sim-heading" class="reveal mt-4 font-display text-3xl font-bold text-txt-1 sm:text-5xl">Drive Lake Sentry V1</h2>
+
+    <section id="simulator" role="tabpanel" aria-labelledby="tab-simulator" hidden class="relative">
+      <div>
+                <h2 id="sim-heading" class="font-display text-2xl font-bold text-txt-1 sm:text-3xl">Drive Lake Sentry V1</h2>
         <p class="reveal mt-3 max-w-prose">
           Pilot the remote-controlled robot around a lake. Drive <strong class="text-txt-1">forward into trash</strong> so the mesh conveyor lifts it aboard, then return to the yellow zone on the bank to unload and record your trip. Switch to the original smooth conveyor rod to see the slipping problem V1 had to solve.
         </p>
@@ -496,6 +341,137 @@
         </div>
       </div>
     </section>
+
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         FORMS: step-by-step pop-ups (wizard.js). Field ids are used by
+         posts.js and initiatives.js.
+         ===================================================================== -->
+    <dialog id="story-dialog" class="wizard" data-panel="stories" aria-labelledby="story-dialog-title">
+      <form id="post-form" novalidate>
+        <div class="wz-head"><h2 id="story-dialog-title" class="font-display text-xl font-bold text-txt-1">Share a lake story</h2><button type="button" data-close-wizard class="wz-x" aria-label="Close">✕</button></div>
+        <ol class="wz-steps" aria-hidden="true"><li data-step-pill="1">1 · Lake & photos</li><li data-step-pill="2">2 · Your story</li><li data-step-pill="3">3 · Check & send</li></ol>
+        <div class="wz-body">
+          <div id="post-errors" hidden tabindex="-1" aria-labelledby="post-errors-title" class="mb-4 rounded-xl border-2 border-coral bg-coral/10 p-4 text-txt-1">
+            <h3 id="post-errors-title" class="font-semibold text-coral">Please fix the following:</h3>
+            <ul class="mt-2 list-disc space-y-1 pl-5 text-sm"></ul>
+          </div>
+          <div id="post-success" hidden tabindex="-1" role="status" class="rounded-xl border-2 border-mint bg-mint/10 p-5 text-txt-1">
+            <p class="font-display text-lg font-bold text-mint">Thanks for sharing!</p>
+            <p class="mt-1">Your story was sent to the Lake Sentry team. It will appear once it has been reviewed.</p>
+            <button type="button" data-close-wizard class="mt-4 rounded-md bg-aqua px-4 py-2 font-semibold text-onaccent">Done</button>
+          </div>
+          <fieldset data-step="1">
+            <legend class="sr-only">Step 1 of 3: lake and photos</legend>
+            <label for="post-lake" class="block font-semibold text-txt-1">Which lake? <span class="font-normal text-txt-3">(required)</span></label>
+            <select id="post-lake" required aria-describedby="post-lake-error" class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral"></select>
+            <p id="post-lake-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
+            <label for="post-photos" class="mt-5 block font-semibold text-txt-1">Photos <span class="font-normal text-txt-3">(optional, up to 3)</span></label>
+            <p id="post-photos-hint" class="text-sm text-txt-3">JPG or PNG. Large photos are shrunk automatically.</p>
+            <label class="wz-drop mt-2" for="post-photos"><span aria-hidden="true" class="text-2xl">📷</span><span>Tap to choose photos</span></label>
+            <input id="post-photos" type="file" accept="image/*" multiple aria-describedby="post-photos-hint post-photo-count" class="sr-only" />
+            <p id="post-photo-count" class="mt-2 font-mono text-xs text-txt-3" aria-live="polite">0 of 3 photos added</p>
+            <ul id="post-previews" class="mt-3 space-y-3" aria-label="Photos you've added"></ul>
+          </fieldset>
+          <fieldset data-step="2" hidden>
+            <legend class="sr-only">Step 2 of 3: your story</legend>
+            <label for="post-title" class="block font-semibold text-txt-1">Title <span class="font-normal text-txt-3">(required)</span></label>
+            <input id="post-title" type="text" maxlength="90" required aria-describedby="post-title-error" class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral" />
+            <p id="post-title-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
+            <label for="post-text" class="mt-5 block font-semibold text-txt-1">What did you see? <span class="font-normal text-txt-3">(required)</span></label>
+            <textarea id="post-text" rows="5" maxlength="2000" required aria-describedby="post-text-error" class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral"></textarea>
+            <p id="post-text-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
+            <label for="post-author" class="mt-5 block font-semibold text-txt-1">Your first name or nickname</label>
+            <p id="post-author-hint" class="text-sm text-txt-3">Optional. Please don't use your full name.</p>
+            <input id="post-author" type="text" autocomplete="nickname" maxlength="40" aria-describedby="post-author-hint" class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral" />
+          </fieldset>
+          <fieldset data-step="3" hidden>
+            <legend class="sr-only">Step 3 of 3: check and send</legend>
+            <div data-summary class="rounded-xl border border-line bg-deep p-4"></div>
+            <div class="mt-4 rounded-lg border border-sun/40 bg-sun/[.06] p-4 text-sm">
+              <p class="font-semibold text-sun">Posting guidelines</p>
+              <ul class="mt-2 space-y-1">
+                <li>· Only share photos you took yourself, or have permission to share.</li>
+                <li>· Avoid photos where people's faces can be clearly recognised.</li>
+                <li>· Stay on topic and be respectful. Posts that break these rules won't be approved.</li>
+              </ul>
+              <label class="mt-3 flex cursor-pointer items-start gap-3">
+                <input id="post-consent" type="checkbox" aria-describedby="post-consent-error" class="mt-1 h-4 w-4 accent-aqua" />
+                <span class="text-txt-1">I've read the guidelines and I have the right to share these photos. <span class="text-txt-3">(required)</span></span>
+              </label>
+              <p id="post-consent-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
+            </div>
+          </fieldset>
+        </div>
+        <div class="wz-foot">
+          <button type="button" data-wz-back class="rounded-md border border-linehi px-4 py-2.5 font-semibold text-txt-1 hover:border-aqua">← Back</button>
+          <span class="flex-1"></span>
+          <button type="button" data-wz-next class="rounded-md bg-aqua px-5 py-2.5 font-semibold text-onaccent">Next →</button>
+          <button type="submit" data-wz-submit hidden class="rounded-md bg-aqua px-5 py-2.5 font-semibold text-onaccent">Submit for review</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="init-dialog" class="wizard" data-panel="initiatives" aria-labelledby="init-dialog-title">
+      <form id="initiative-form" novalidate>
+        <div class="wz-head"><h2 id="init-dialog-title" class="font-display text-xl font-bold text-txt-1">Submit an initiative</h2><button type="button" data-close-wizard class="wz-x" aria-label="Close">✕</button></div>
+        <ol class="wz-steps" aria-hidden="true"><li data-step-pill="1">1 · The basics</li><li data-step-pill="2">2 · Details</li><li data-step-pill="3">3 · Check & send</li></ol>
+        <div class="wz-body">
+          <div id="init-errors" hidden tabindex="-1" aria-labelledby="init-errors-title" class="mb-4 rounded-xl border-2 border-coral bg-coral/10 p-4 text-txt-1">
+            <h3 id="init-errors-title" class="font-semibold text-coral">Please fix the following:</h3>
+            <ul class="mt-2 list-disc space-y-1 pl-5 text-sm"></ul>
+          </div>
+          <div id="init-success" hidden tabindex="-1" role="status" class="rounded-xl border-2 border-mint bg-mint/10 p-5 text-txt-1">
+            <p class="font-display text-lg font-bold text-mint">Thank you!</p>
+            <p class="mt-1">Your initiative was sent to the Lake Sentry team. It will appear once it has been reviewed.</p>
+            <button type="button" data-close-wizard class="mt-4 rounded-md bg-aqua px-4 py-2 font-semibold text-onaccent">Done</button>
+          </div>
+          <fieldset data-step="1">
+            <legend class="sr-only">Step 1 of 3: the basics</legend>
+            <label for="init-name" class="block font-semibold text-txt-1">Name of the initiative <span class="font-normal text-txt-3">(required)</span></label>
+            <input id="init-name" name="name" type="text" autocomplete="off" required aria-describedby="init-name-error" class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral" />
+            <p id="init-name-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
+            <label for="init-lake" class="mt-5 block font-semibold text-txt-1">Lake <span class="font-normal text-txt-3">(required)</span></label>
+            <select id="init-lake" name="lake" required aria-describedby="init-lake-error" class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral"></select>
+            <p id="init-lake-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
+            <label for="init-type" class="mt-5 block font-semibold text-txt-1">Activity type <span class="font-normal text-txt-3">(required)</span></label>
+            <select id="init-type" name="type" required aria-describedby="init-type-error" class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral"><option value="">Choose a type…</option></select>
+            <p id="init-type-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
+            <label for="init-date" class="mt-5 block font-semibold text-txt-1">Date</label>
+            <p id="init-date-hint" class="text-sm text-txt-3">Leave blank if it's ongoing (for example every Sunday).</p>
+            <input id="init-date" name="date" type="date" aria-describedby="init-date-hint" class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral" />
+          </fieldset>
+          <fieldset data-step="2" hidden>
+            <legend class="sr-only">Step 2 of 3: details</legend>
+            <label for="init-description" class="block font-semibold text-txt-1">What does the initiative do? <span class="font-normal text-txt-3">(required)</span></label>
+            <p id="init-description-hint" class="text-sm text-txt-3">At least 20 characters.</p>
+            <textarea id="init-description" name="description" rows="4" required aria-describedby="init-description-hint init-description-error" class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral"></textarea>
+            <p id="init-description-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
+            <label for="init-org" class="mt-5 block font-semibold text-txt-1">Organisation or group</label>
+            <input id="init-org" name="organization" type="text" autocomplete="organization" class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral" />
+            <label for="init-participate" class="mt-5 block font-semibold text-txt-1">How can people take part?</label>
+            <input id="init-participate" name="participate" type="text" class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral" />
+            <label for="init-link" class="mt-5 block font-semibold text-txt-1">Website or social media link</label>
+            <p id="init-link-hint" class="text-sm text-txt-3">For example: https://instagram.com/yourgroup</p>
+            <input id="init-link" name="link" type="url" inputmode="url" aria-describedby="init-link-hint init-link-error" class="mt-1 w-full rounded-md border border-txt-3/80 bg-deep px-3 py-2.5 text-txt-1 aria-[invalid=true]:border-2 aria-[invalid=true]:border-coral" />
+            <p id="init-link-error" hidden class="mt-1 text-sm font-medium text-coral"></p>
+          </fieldset>
+          <fieldset data-step="3" hidden>
+            <legend class="sr-only">Step 3 of 3: check and send</legend>
+            <div data-summary class="rounded-xl border border-line bg-deep p-4"></div>
+            <p class="mt-4 text-sm text-txt-3">The Lake Sentry team checks every submission before it's published. Photo uploads for initiatives are coming soon.</p>
+          </fieldset>
+        </div>
+        <div class="wz-foot">
+          <button type="button" data-wz-back class="rounded-md border border-linehi px-4 py-2.5 font-semibold text-txt-1 hover:border-aqua">← Back</button>
+          <span class="flex-1"></span>
+          <button type="button" data-wz-next class="rounded-md bg-aqua px-5 py-2.5 font-semibold text-onaccent">Next →</button>
+          <button type="submit" data-wz-submit hidden class="rounded-md bg-aqua px-5 py-2.5 font-semibold text-onaccent">Submit for review</button>
+        </div>
+      </form>
+    </dialog>
   </main>
 
   <!-- ============================ SITE FOOTER ============================ -->
@@ -523,7 +499,7 @@
         <h2 class="font-mono text-xs uppercase tracking-wider text-txt-3">Participate</h2>
         <ul class="mt-4 space-y-2 text-sm">
           <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScOvBmpAHLoiJ6ZfsDkbI8g9bO4nfaFDodWxb_4oyn3Qfj4OQ/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="hover:text-aqua">Take the survey ↗<span class="sr-only"> (opens in a new tab)</span></a></li>
-          <li><a href="app.html#initiatives" class="hover:text-aqua">Submit an initiative</a></li>
+          <li><a href="app.html#submit-initiative" class="hover:text-aqua">Submit an initiative</a></li>
           <li><a href="about.html#sdgs" class="hover:text-aqua">UN SDGs</a></li>
           <li><a href="get-involved.html#partners" class="hover:text-aqua">Partner with us</a></li>
         </ul>
@@ -546,6 +522,7 @@
   <script src="lakes-data.js"></script>
   <script src="store.js"></script>
   <script src="cards.js"></script>
+  <script src="wizard.js"></script>
   <script src="initiatives.js"></script>
   <script src="posts.js"></script>
   <script src="water-bodies.js"></script>

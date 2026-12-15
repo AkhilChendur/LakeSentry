@@ -38,11 +38,16 @@
   lists.forEach(function (list) {
     const tabs = tabsOf(list);
     tabs.forEach(function (tab, i) {
-      tab.addEventListener('click', function () { select(tab, { updateUrl: true }); });
+      tab.addEventListener('click', function () {
+        select(tab, { updateUrl: true });
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+        const top = panel.getBoundingClientRect().top + window.scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 64) - 16;
+        if (window.scrollY > top) window.scrollTo({ top: top });
+      });
       tab.addEventListener('keydown', function (e) {
         let next = null;
-        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
-        else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
         else if (e.key === 'Home') next = tabs[0];
         else if (e.key === 'End') next = tabs[tabs.length - 1];
         if (next) { e.preventDefault(); select(next, { focus: true, updateUrl: true }); }
@@ -56,6 +61,14 @@
   function showFor(id) {
     const target = id && document.getElementById(id);
     if (!target) return null;
+    // A field inside one of the pop-up forms: show its section, then open the form.
+    const dlg = target.closest('dialog[data-panel]');
+    if (dlg) {
+      const t = document.querySelector('[role="tab"][aria-controls="' + dlg.dataset.panel + '"]');
+      if (t && t.getAttribute('aria-selected') !== 'true') select(t);
+      if (window.LakeSentryWizard && !dlg.open) window.LakeSentryWizard.open(dlg);
+      return target;
+    }
     const panel = target.closest('[role="tabpanel"]');
     if (!panel) return null;
     const tab = document.querySelector('[role="tab"][aria-controls="' + panel.id + '"]');

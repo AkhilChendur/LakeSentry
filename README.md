@@ -146,9 +146,14 @@ The Lake Explorer → Lake map tab draws every water body from the Hyderabad wat
 - Areas are worked out from the outlines and are approximate. Osman Sagar and Himayat Sagar are not in this dataset.
 - To match more lakes, correct their `lat`/`lon` in `lakes-data.js` so the point sits inside the lake.
 
-## Lake stories and initiatives layout
+## Lake Explorer layout (app.html)
 
-The feed is the main column; the "Share a lake story" / "Submit an initiative" form is a side panel on big screens and a fold-out at the top on phones (`app-page.js`).
+- **Sections:** Overview, Stories, Initiatives, Lake map, Simulator. On computers they're a side menu; on phones and tablets a bar fixed to the bottom of the screen (`.ex-nav` in `site.css`, tab logic in `tabs.js`).
+- **Overview** (`app-page.js`): three action cards, the latest stories, the next initiatives and a mini map drawn from `water-bodies.js`.
+- **Stories** (`posts.js`): lake filter, sort (newest / most helpful), the most helpful story featured once there are 3 or more, photo cards with "Read more".
+- **Initiatives** (`initiatives.js`): a "Next up" card, Upcoming / Ongoing / Past filters, a timeline grouped by month, "Add to calendar" (.ics) for dated events. No date = ongoing.
+- **Forms** (`wizard.js`): "Share a lake story" and "Submit an initiative" open as 3-step pop-ups (full screen on phones).
+- **Direct links:** `app.html#share-story` and `app.html#submit-initiative` open the forms; `#stories`, `#initiatives`, `#map`, `#simulator` open a section.
 
 ## Logo files
 

@@ -218,6 +218,7 @@
         li.appendChild(a);
         list.appendChild(li);
       });
+      if (window.LakeSentryWizard) window.LakeSentryWizard.goToField($(problems[0].id));
       errorSummary.hidden = false;
       errorSummary.focus();
       return;
@@ -251,12 +252,32 @@
     form.reset();
     pending = [];
     renderPreviews();
+    if (window.LakeSentryWizard) window.LakeSentryWizard.done($('story-dialog'));
     successMsg.hidden = false;
     successMsg.focus();
   });
 
   /* ---------- Showing published posts ---------- */
   function announce(msg) { announcer.textContent = msg; }
+  const sortSelect = $('post-sort');
+  const featuredBox = $('post-featured');
+  const countEl = $('post-count');
+
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function ago(ts) {
+    const d = Math.floor((Date.now() - ts) / 86400000);
+    if (d < 1) return 'today';
+    if (d === 1) return 'yesterday';
+    if (d < 7) return d + ' days ago';
+    if (d < 14) return '1 week ago';
+    if (d < 60) return Math.floor(d / 7) + ' weeks ago';
+    return store.formatDate(ts);
+  }
 
   function toggleLike(id) {
     const list = store.read('posts');
@@ -265,40 +286,161 @@
     p.liked = !p.liked;
     p.likes += p.liked ? 1 : -1;
     store.write('posts', list); // redraws the feed via the change event
-    const again = feed.querySelector('[data-like="' + id + '"]');
+    const again = document.querySelector('[data-like="' + id + '"]');
     if (again) again.focus();
+  }
+
+  function likeButton(p) {
+    const b = el('button', 'like-btn', (p.liked ? '💙 ' : '🤍 ') + p.likes);
+    b.type = 'button';
+    b.dataset.like = p.id;
+    b.setAttribute('aria-pressed', String(!!p.liked));
+    b.setAttribute('aria-label', 'Helpful: ' + p.likes + (p.likes === 1 ? ' person' : ' people') + ' found “' + p.title + '” helpful');
+    b.addEventListener('click', function () { toggleLike(p.id); });
+    return b;
+  }
+
+  // The picture area: the first photo, or a calm water-coloured block.
+  function cover(p, cls) {
+    const box = el('div', 'story-cover ' + (cls || ''));
+    if (p.photos && p.photos.length) {
+      const img = el('img', 'h-full w-full object-cover');
+      img.src = p.photos[0].src; img.alt = p.photos[0].alt; img.loading = 'lazy';
+      box.appendChild(img);
+      if (p.photos.length > 1) box.appendChild(el('span', 'story-count', '📷 ' + p.photos.length));
+    } else {
+      box.classList.add('story-cover-empty');
+      box.setAttribute('aria-hidden', 'true');
+    }
+    box.appendChild(el('span', 'story-lake', '📍 ' + store.lakeName(p.lake)));
+    return box;
+  }
+
+  function byline(p) {
+    const row = el('div', 'mt-4 flex items-center justify-between gap-3 text-sm text-txt-3');
+    const who = el('span', 'flex min-w-0 items-center gap-2');
+    who.append(el('span', 'story-avatar', (p.author || 'A').trim().charAt(0).toUpperCase()), el('span', 'truncate', p.author + ' · ' + ago(p.postedAt)));
+    row.append(who, likeButton(p));
+    return row;
+  }
+
+  // Long stories are cut short with a "Read more" button that also shows every photo.
+  function textBlock(p, clampCls) {
+    const wrap = el('div');
+    const t = el('p', 'mt-2 whitespace-pre-line ' + clampCls, p.text);
+    wrap.appendChild(t);
+    if (p.text.length > 140 || (p.photos && p.photos.length > 1)) {
+      const more = el('button', 'mt-2 text-sm font-semibold text-aqua hover:underline', 'Read more');
+      more.type = 'button';
+      more.setAttribute('aria-expanded', 'false');
+      more.addEventListener('click', function () {
+        const open = more.getAttribute('aria-expanded') !== 'true';
+        more.setAttribute('aria-expanded', String(open));
+        more.textContent = open ? 'Show less' : 'Read more';
+        t.classList.toggle(clampCls, !open);
+        let g = wrap.querySelector('.story-gallery');
+        if (open && p.photos && p.photos.length > 1 && !g) {
+          g = el('div', 'story-gallery mt-3 grid grid-cols-3 gap-2');
+          p.photos.forEach(function (ph) { const i = el('img', 'aspect-square w-full rounded-lg object-cover'); i.src = ph.src; i.alt = ph.alt; g.appendChild(i); });
+          wrap.appendChild(g);
+        } else if (g) g.hidden = !open;
+      });
+      wrap.appendChild(more);
+    }
+    return wrap;
+  }
+
+  function storyCard(p) {
+    const li = el('li', 'story-card');
+    li.dataset.id = p.id;
+    const body = el('div', 'flex flex-1 flex-col p-4');
+    const h = el('h3', 'font-display text-lg font-bold text-txt-1', p.title);
+    if (p.sample) h.append(' ', el('span', 'ml-1 rounded-full border border-sun/50 px-2 py-0.5 align-middle font-mono text-[11px] font-normal text-sun', 'Sample'));
+    body.append(h, textBlock(p, 'line-clamp-3'), el('div', 'flex-1'), byline(p));
+    li.append(cover(p, 'aspect-[4/3]'), body);
+    return li;
+  }
+
+  function featuredCard(p) {
+    const art = el('article', 'story-card mt-5 md:grid md:grid-cols-[1.3fr_1fr]');
+    art.setAttribute('aria-labelledby', 'featured-' + p.id);
+    const c = cover(p, 'min-h-[13rem] md:h-full');
+    c.appendChild(el('span', 'story-featured', '★ Featured'));
+    const body = el('div', 'flex flex-col p-5');
+    const h = el('h3', 'font-display text-2xl font-bold text-txt-1', p.title); h.id = 'featured-' + p.id;
+    body.append(el('p', 'text-xs font-semibold uppercase tracking-wider text-sun', 'Most helpful story'), h, textBlock(p, 'line-clamp-4'), el('div', 'flex-1'), byline(p));
+    art.append(c, body);
+    return art;
   }
 
   function render() {
     const filter = filterSelect.value;
+    const sort = sortSelect ? sortSelect.value : 'new';
     const published = store.read('posts')
       .filter(function (p) { return p.status === 'approved' && (!filter || p.lake === filter); })
-      .sort(function (a, b) { return b.postedAt - a.postedAt; });
+      .sort(function (a, b) { return sort === 'helpful' ? (b.likes - a.likes) || (b.postedAt - a.postedAt) : b.postedAt - a.postedAt; });
+    // With three or more stories, the most helpful one is featured at the top.
+    let featured = null;
+    if (published.length >= 3) featured = published.slice().sort(function (a, b) { return b.likes - a.likes; })[0];
+    featuredBox.textContent = '';
+    if (featured) featuredBox.appendChild(featuredCard(featured));
     feed.textContent = '';
-    published.forEach(function (p) {
-      feed.appendChild(cards.postCard(p, {
-        actions: [{
-          // A simple "helpful" button (remembered in this browser).
-          label: (p.liked ? '💙 ' : '🤍 ') + p.likes + ' found this helpful',
-          classes: 'border border-linehi text-txt-1 hover:border-aqua',
-          pressed: !!p.liked,
-          data: { like: p.id },
-          onClick: function () { toggleLike(p.id); },
-        }],
-      }));
-    });
+    published.filter(function (p) { return p !== featured; }).forEach(function (p) { feed.appendChild(storyCard(p)); });
     feedEmpty.hidden = published.length > 0;
+    if (countEl) countEl.textContent = String(published.length);
   }
 
   filterSelect.addEventListener('change', render);
+  if (sortSelect) sortSelect.addEventListener('change', render);
   document.addEventListener('lakesentry:posts-changed', render);
 
-  // The lake page's "read the stories" link filters the feed to that lake.
+  // The lake page's buttons pre-select that lake here and in the form.
   document.addEventListener('lakesentry:show-posts', function (e) {
     filterSelect.value = e.detail.lake;
     $('post-lake').value = e.detail.lake;
     render();
   });
+
+  /* ---------- Step-by-step form hooks (wizard.js) ---------- */
+  if (window.LakeSentryWizard) {
+    window.LakeSentryWizard.register('story-dialog', {
+      validate: function (fs) {
+        let first = null;
+        Object.keys(RULES).forEach(function (id) {
+          const f = $(id);
+          if (!fs.contains(f)) return;
+          const msg = RULES[id](f.value.trim(), f);
+          setFieldError(id, msg);
+          if (msg && !first) first = f;
+        });
+        if (fs.contains(previews)) {
+          pending.forEach(function (ph, i) {
+            if (!ph.alt.trim()) {
+              const input = $('post-photo-alt-' + i);
+              input.setAttribute('aria-invalid', 'true');
+              $('post-photo-alt-' + i + '-error').hidden = false;
+              if (!first) first = input;
+            }
+          });
+        }
+        if (first) first.focus();
+        return !first;
+      },
+      summary: function (box) {
+        box.textContent = '';
+        const lake = $('post-lake').value;
+        box.append(el('p', 'text-xs font-semibold uppercase tracking-wider text-txt-3', 'Your story'),
+          el('p', 'mt-1 font-display text-lg font-bold text-txt-1', $('post-title').value.trim()),
+          el('p', 'text-sm text-aqua', '📍 ' + store.lakeName(lake) + ' · by ' + ($('post-author').value.trim() || 'Anonymous')),
+          el('p', 'mt-2 line-clamp-4 whitespace-pre-line text-sm', $('post-text').value.trim()));
+        if (pending.length) {
+          const g = el('div', 'mt-3 flex gap-2');
+          pending.forEach(function (ph) { const i = el('img', 'h-16 w-16 rounded-md object-cover'); i.src = ph.dataUrl; i.alt = ''; g.appendChild(i); });
+          box.appendChild(g);
+        } else box.appendChild(el('p', 'mt-2 text-xs text-txt-3', 'No photos added.'));
+      },
+    });
+  }
 
   renderPreviews();
   render();
